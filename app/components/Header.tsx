@@ -2,78 +2,68 @@
 
 import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import Sign from './ui/sign'
 
 const navLinks = [
-  { href: '#work', label: 'Work' },
-  { href: '#homelab', label: 'Homelab' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#work', lv: 'Darbi', en: 'Work' },
+  { href: '#homelab', lv: 'Mājas tīkls', en: 'Homelab' },
+  { href: '#stack', lv: 'Rīki', en: 'Stack' },
+  { href: '#contact', lv: 'Kontakti', en: 'Contact' },
 ]
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/[0.82] backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-shell items-center justify-between gap-6 px-6 py-4 md:px-8">
-        <a href="#top" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em]">
-          <span className="flex h-[26px] w-[26px] items-center justify-center rounded-md border border-accent font-mono text-[11px] text-accent">
-            KK
-          </span>
+    <header className="sticky top-0 z-50 border-b border-line bg-paper">
+      <nav aria-label="Main" className="mx-auto flex max-w-shell items-center justify-between gap-6 px-6 py-4 md:px-14">
+        <a href="#top" className="label flex items-center gap-2.5 font-medium">
+          <Sign letter="K" className="h-4 w-4 text-red" />
           Kārlis Kociņš
         </a>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
+            <li key={link.href}>
+              <a href={link.href} className="group label flex flex-col leading-tight">
+                <span className="transition-colors group-hover:text-red">{link.en}</span>
+                <span className="font-serif text-[13px] normal-case tracking-normal text-mute" lang="lv">
+                  {link.lv}
+                </span>
+              </a>
+            </li>
           ))}
-          <a
-            href="mailto:kocins36@gmail.com"
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-accent-hover"
-          >
-            Get in touch
-          </a>
-        </div>
+        </ul>
 
         <button
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
-          className="-mr-2 p-2 text-muted transition-colors hover:text-foreground md:hidden"
+          className="-mr-2 p-2 md:hidden"
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isMenuOpen}
+          aria-controls="mobile-nav"
         >
           {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
       {isMenuOpen && (
-        <div className="border-t px-6 py-4 md:hidden">
-          <div className="flex flex-col gap-1">
-            {navLinks.map((link) => (
+        <ul id="mobile-nav" className="border-t border-line px-6 py-3 md:hidden">
+          {navLinks.map((link) => (
+            <li key={link.href}>
               <a
-                key={link.href}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="py-2 text-sm text-muted transition-colors hover:text-foreground"
+                className="flex items-baseline justify-between border-b border-line py-3 last:border-0"
               >
-                {link.label}
+                <span className="font-display text-2xl">{link.en}</span>
+                <span className="text-sm text-mute" lang="lv">
+                  {link.lv}
+                </span>
               </a>
-            ))}
-            <a
-              href="mailto:kocins36@gmail.com"
-              onClick={() => setIsMenuOpen(false)}
-              className="mt-3 rounded-lg bg-accent px-4 py-2.5 text-center text-sm font-medium text-background transition-colors hover:bg-accent-hover"
-            >
-              Get in touch
-            </a>
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       )}
     </header>
   )

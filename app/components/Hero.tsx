@@ -1,107 +1,107 @@
-import Reveal from './ui/reveal'
+'use client'
 
-const statusRows = [
+import { useState } from 'react'
+import WovenBand from './ui/woven-band'
+import Reveal from './ui/reveal'
+import { binaryOf, lettersOf } from '../lib/weave'
+
+const NAME = 'Kārlis Kociņš'
+
+const facts = [
   {
-    label: 'Currently building',
-    value: (
+    term: 'Now',
+    detail: (
       <>
-        <a
-          href="https://github.com/KarlisKocins/AutoWeb"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="border-b border-accent/40 transition-colors hover:text-accent"
-        >
+        <a href="https://github.com/KarlisKocins/AutoWeb" target="_blank" rel="noopener noreferrer" className="thread-link">
           AutoWeb
         </a>{' '}
-        — booking system for car workshops
+        — bookings for car workshops
       </>
     ),
   },
-  { label: 'Core stack', value: 'Next.js · TypeScript · Node.js · PostgreSQL' },
-  { label: 'Hardware side', value: 'Home Assistant · Zigbee · VLANs · Docker' },
-  { label: 'Certified', value: 'CompTIA Network+' },
-  { label: 'Education', value: 'BSc Datorsistēmas, Riga Technical University' },
+  { term: 'Stack', detail: 'Next.js · TypeScript · Node · PostgreSQL' },
+  { term: 'House', detail: 'Home Assistant · Zigbee · VLANs · Docker' },
+  { term: 'Cert', detail: 'CompTIA Network+' },
+  { term: 'Study', detail: 'BSc Datorsistēmas, Riga Technical University' },
 ]
 
-const Hero = () => (
-  <section
-    id="top"
-    className="mx-auto grid max-w-shell scroll-mt-20 grid-cols-1 items-start gap-14 px-6 pb-16 pt-20 md:px-8 lg:grid-cols-[1.35fr_0.95fr] lg:gap-[72px] lg:pb-[88px] lg:pt-[104px]"
-  >
-    <Reveal>
-      <div className="mb-7 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-muted">
-        <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-        Mārupe, Latvia · UTC+3
-      </div>
+/**
+ * The hero's name is split into letters; hovering one lights up every sign in the band that
+ * was woven from it (and every other copy of that letter), so the "this pattern is my name"
+ * idea can be seen, not just read.
+ */
+const Hero = () => {
+  const [active, setActive] = useState<number | null>(null)
+  const letters = lettersOf(NAME)
+  const [first, last] = NAME.split(' ')
 
-      <h1 className="mb-7 text-pretty text-[2.25rem] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-5xl lg:text-[60px]">
-        I build web apps end to end — and the parts that touch real hardware.
-      </h1>
-
-      <p className="mb-10 max-w-[56ch] text-pretty text-[17px] leading-[1.6] text-muted lg:text-[19px]">
-        Kārlis Kociņš, full-stack developer. Next.js, TypeScript and PostgreSQL on the software
-        side; Home Assistant, Zigbee devices and managed switches on the other. I like projects
-        where the two meet.
-      </p>
-
-      <div className="flex flex-wrap gap-3">
-        <a
-          href="#work"
-          className="rounded-[9px] bg-accent px-[22px] py-3 text-[15px] font-medium text-background transition-colors hover:bg-accent-hover"
+  let letterIndex = 0
+  // Letters of the (red) surname turn ink when active; the first name's turn red.
+  const renderWord = (word: string, activeClass: string) =>
+    [...word].map((char) => {
+      const index = letterIndex++
+      return (
+        <span
+          key={index}
+          onMouseEnter={() => setActive(index)}
+          onMouseLeave={() => setActive(null)}
+          className={`transition-colors duration-200 ${active !== null && letters[active] === letters[index] ? activeClass : ''}`}
         >
-          See selected work
-        </a>
-        <a
-          href="https://github.com/KarlisKocins"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-2.5 rounded-[9px] border border-white/[0.14] px-[22px] py-3 text-[15px] font-medium transition-colors hover:border-white/[0.35]"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.4.5-.7 1.1-.8 1.7-.1.6-.1 1.3 0 1.9v4" />
-            <path d="M9 18c-4.51 2-5-2-7-2" />
-          </svg>
-          GitHub
-        </a>
-      </div>
-    </Reveal>
+          {char}
+        </span>
+      )
+    })
 
-    <Reveal delay={0.1} className="lg:mt-2">
-      <div className="overflow-hidden rounded-[14px] border bg-surface">
-        <div className="flex justify-between border-b px-[18px] py-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-          <span>Status</span>
-          <span className="text-accent">Available</span>
+  return (
+    <section id="top" aria-labelledby="hero-name" className="scroll-mt-24">
+      <WovenBand
+        phrase={NAME}
+        highlight={active === null ? null : letters[active]}
+        animate
+        className="h-[86px] sm:h-[120px] lg:h-[130px]"
+        label={`A red woven band. Each of its ${letters.length} signs is generated from one letter of the name Kārlis Kociņš.`}
+      />
+
+      <div className="mx-auto grid max-w-shell grid-cols-1 gap-12 px-6 pb-20 pt-14 md:px-14 lg:grid-cols-[1.45fr_1fr] lg:items-end lg:gap-16 lg:pb-28 lg:pt-20">
+        <div>
+          <p className="label mb-7 text-red">Mārupe, Latvija · 56.9° N 24.0° E</p>
+          <h1 id="hero-name" aria-label={NAME} className="font-display text-[clamp(4.5rem,19vw,9.5rem)] leading-[0.88] tracking-[-0.02em]">
+            <span aria-hidden="true" className="block">
+              {renderWord(first, 'text-red')}
+            </span>
+            <span aria-hidden="true" className="block text-red">
+              {renderWord(last, 'text-ink')}
+            </span>
+          </h1>
+          <p className="mt-16 max-w-[34ch] text-pretty text-[22px] leading-[1.45] lg:text-2xl">
+            I write web apps and wire up the house they run in. Next.js on one side; Zigbee, VLANs and
+            Home Assistant on the other. I like the projects where the two meet.
+          </p>
         </div>
-        <dl className="px-[18px] pb-[18px] pt-1.5">
-          {statusRows.map((row, index) => (
-            <div
-              key={row.label}
-              className={
-                index === statusRows.length - 1
-                  ? 'pb-1 pt-3.5'
-                  : 'border-b border-white/[0.06] py-3.5'
-              }
-            >
-              <dt className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
-                {row.label}
-              </dt>
-              <dd className="text-[15px]">{row.value}</dd>
-            </div>
-          ))}
-        </dl>
+
+        <Reveal delay={0.15}>
+          <aside className="border-l border-ink pl-6 sm:pl-8">
+            <p className="mb-4 text-pretty text-base text-mute">
+              In Latvian folk weaving, every person has their own sign hidden in the belt. The band above
+              is mine: each sign is woven from one letter of my name.{' '}
+              <span className="hidden lg:inline">Hover a letter to find its sign.</span>
+            </p>
+            <p className="mb-8 break-all font-mono text-[11px] leading-[1.8] text-red" aria-hidden="true">
+              {binaryOf('Kārlis')}
+            </p>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 text-base">
+              {facts.map((fact) => (
+                <div key={fact.term} className="contents">
+                  <dt className="label pt-[5px] text-[11px] text-mute">{fact.term}</dt>
+                  <dd>{fact.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </Reveal>
       </div>
-    </Reveal>
-  </section>
-)
+    </section>
+  )
+}
 
 export default Hero
