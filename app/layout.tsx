@@ -1,54 +1,55 @@
 import './globals.css'
-import localFont from 'next/font/local'
-import { JetBrains_Mono } from 'next/font/google'
-import type { Metadata } from 'next'
+import { Gloock, Newsreader, IBM_Plex_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
 
-const geistSans = localFont({
-  src: './fonts/GeistVF.woff',
-  variable: '--font-geist-sans',
-  weight: '100 900',
+const gloock = Gloock({
+  subsets: ['latin', 'latin-ext'],
+  weight: '400',
+  variable: '--font-gloock',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const newsreader = Newsreader({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-newsreader',
+  display: 'swap',
+})
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ['latin', 'latin-ext'],
   weight: ['400', '500'],
-  variable: '--font-jetbrains-mono',
+  variable: '--font-plex-mono',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
   title: 'Kārlis Kociņš | Full-Stack Developer',
-  description: 'Kārlis Kociņš — full-stack developer, Mārupe, Latvia. Next.js, TypeScript and PostgreSQL on the software side; Home Assistant, Zigbee and managed switches on the other.',
+  description:
+    'Kārlis Kociņš — full-stack developer in Mārupe, Latvia. Next.js, TypeScript and PostgreSQL on one side; Home Assistant, Zigbee and managed switches on the other.',
   keywords: ['Kārlis Kociņš', 'Full-Stack Developer', 'Next.js', 'TypeScript', 'PostgreSQL', 'Home Assistant', 'Homelab', 'Networking', 'Portfolio', 'Mārupe', 'Latvia'],
   authors: [{ name: 'Kārlis Kociņš' }],
   openGraph: {
     title: 'Kārlis Kociņš | Full-Stack Developer',
-    description: 'Full-stack developer in Mārupe, Latvia. Web apps end to end — and the parts that touch real hardware.',
+    description: 'I write web apps and wire up the house they run in. Mārupe, Latvia.',
     type: 'website',
     locale: 'en_US',
   },
-  icons: {
-    icon: '/favicon.ico',
-  },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = {
+  themeColor: '#F2EBDD',
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`${gloock.variable} ${newsreader.variable} ${plexMono.variable}`}>
       <head>
-        {/* Scroll reveals start hidden and are animated in by JS — show them outright without it. */}
+        {/* Scroll reveals and the band's weave start hidden and are animated in — show them outright without JS. */}
         <noscript>
-          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+          <style>{'[data-reveal],.animate-weave{opacity:1!important;transform:none!important}'}</style>
         </noscript>
       </head>
-      <body className={`${geistSans.variable} ${jetbrainsMono.variable} font-sans`}>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   )
 }

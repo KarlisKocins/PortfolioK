@@ -1,58 +1,38 @@
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  darkMode: ["class"],
-  content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
-  ],
+import type { Config } from 'tailwindcss'
+import animate from 'tailwindcss-animate'
+
+const config: Config = {
+  content: ['./app/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        background: "#0B0E11",
-        foreground: "#E7EDF3",
-        muted: "#8B98A5",
-        surface: {
-          DEFAULT: "#101519",
-          hover: "#12181D",
-        },
-        accent: {
-          DEFAULT: "#39D353",
-          hover: "#4ADE6A",
-        },
-      },
-      borderColor: {
-        DEFAULT: "rgba(255,255,255,0.09)",
+        // Linen, madder red and ink — the colours of a Lielvārde belt.
+        paper: { DEFAULT: '#F2EBDD', deep: '#E9E0CE' },
+        ink: '#1C1915',
+        red: { DEFAULT: '#A8221A', deep: '#8A1B14' },
+        mute: '#5F574B',
+        line: '#D6CBB6',
       },
       fontFamily: {
-        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
+        display: ['var(--font-gloock)', 'Georgia', 'serif'],
+        serif: ['var(--font-newsreader)', 'Georgia', 'serif'],
+        mono: ['var(--font-plex-mono)', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
-        shell: "1180px",
+        shell: '1280px',
       },
       keyframes: {
-        "pulse-dot": {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.35" },
-        },
-        "drift-l": {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
-        "drift-r": {
-          from: { transform: "translateX(-50%)" },
-          to: { transform: "translateX(0)" },
+        weave: {
+          from: { opacity: '0', transform: 'translateY(2px)' },
+          to: { opacity: '1', transform: 'none' },
         },
       },
       animation: {
-        "pulse-dot": "pulse-dot 2.4s ease-in-out infinite",
-        "drift-l": "drift-l 48s linear infinite",
-        "drift-r": "drift-r 62s linear infinite",
-        "drift-l-slow": "drift-l 74s linear infinite",
+        weave: 'weave 0.5s steps(4, end) forwards',
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 }
+
+export default config
